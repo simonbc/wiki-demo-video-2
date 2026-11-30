@@ -1,0 +1,5 @@
+# Written by sc plugin add and sc plugin update. Commit it.
+skelcrew/skelcrew-github:
+  name: github
+  version: 0.10.0
+  commit: e982c9aee74b4afb1dd7b4e1dd86faf3348bd561
