@@ -59,11 +59,35 @@ test("prints every matching line of every matching page, in list order", () => {
   expect(lines()).toEqual(["Apple: a cat", "Apple: Cat and cat", "Zebra: cat"]);
 });
 
-test("without color, lines are printed plain", () => {
-  withColor(false);
+test("NO_COLOR turns highlighting off even on a terminal", () => {
+  withColor(true);
+  process.env.NO_COLOR = "1";
   writePage("Home", "hello world\n");
   expect(search(["world"])).toBe(0);
   expect(lines()).toEqual(["Home: hello world"]);
+});
+
+test("an empty NO_COLOR doesn't turn highlighting off, per no-color.org", () => {
+  withColor(true);
+  process.env.NO_COLOR = "";
+  writePage("Home", "hello world\n");
+  expect(search(["world"])).toBe(0);
+  expect(lines()).toEqual([`Home: hello ${match("world", true)}`]);
+});
+
+test("output that isn't a terminal is plain, without NO_COLOR", () => {
+  withColor(true);
+  process.stdout.isTTY = false;
+  writePage("Home", "hello world\n");
+  expect(search(["world"])).toBe(0);
+  expect(lines()).toEqual(["Home: hello world"]);
+});
+
+test("spaces in the query are part of what must match", () => {
+  withColor(false);
+  writePage("Home", "bobcat\na cat\n");
+  expect(search([" cat"])).toBe(0);
+  expect(lines()).toEqual(["Home: a cat"]);
 });
 
 test("joins the arguments into a multi-word query, matched literally", () => {

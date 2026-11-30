@@ -12,12 +12,13 @@ function queryPattern(query: string): RegExp {
  * `wiki search <word>`: prints `<Title>: <line>` for each line of each page
  * that contains the query, case-insensitively, with every occurrence
  * highlighted. Pages come in `wiki list` order. The arguments are joined with
- * spaces, like `wiki show`. Returns 0 when something matched and 1 when
+ * spaces, like `wiki show`, and matched as typed, spaces included. Returns 0 when something matched and 1 when
  * nothing did, like grep.
  */
 export default function search(args: string[]): number {
-  const query = args.join(" ").trim();
-  if (query === "") {
+  // Match the query as typed; trim only to spot an empty one.
+  const query = args.join(" ");
+  if (query.trim() === "") {
     console.error(searchUsage);
     return 1;
   }
