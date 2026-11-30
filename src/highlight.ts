@@ -5,6 +5,7 @@ import { LINK_PATTERN } from "./pages";
 
 const RESET = "\x1b[0m";
 
+/** An empty NO_COLOR keeps colors on, as https://no-color.org says. */
 export function useColor(): boolean {
   return !process.env.NO_COLOR && process.stdout.isTTY === true;
 }
